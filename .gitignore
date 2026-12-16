@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+build/
+dist/
+.pytest_cache/
+
+# Scrapy cache & runtime data
+.scrapy/
+httpcache/
+data/
+checkpoints/
+reports/
+*.db
+*.db-shm
+*.db-wal
+*.jsonl
+*.csv
+*.log
+
+# Secrets / env
+.env
+*.pem
+*.key

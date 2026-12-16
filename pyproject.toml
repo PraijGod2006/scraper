@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "review-scraper"
+version = "0.1.0"
+description = "Resilient multi-source review scraper (Steam API, Apple App Store RSS, Scrapy + Playwright + JSON-LD) with SQLite archiving and resumable ML sentiment benchmarking."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "beautifulsoup4>=4.12",
+    "brotli>=1.1",
+    "httpx[http2]>=0.27",
+    "lxml>=5.2",
+    "parsel>=1.9",
+    "playwright>=1.45",
+    "pydantic>=2.7",
+    "python-dateutil>=2.9",
+    "rich>=13.7",
+    "scrapy>=2.11",
+    "scrapy-playwright>=0.0.40",
+    "typer>=0.12",
+]
+
+[project.optional-dependencies]
+ml = [
+    "accelerate>=0.30",
+    "joblib>=1.4",
+    "numpy>=1.26",
+    "pandas>=2.2",
+    "safetensors>=0.4",
+    "scikit-learn>=1.5",
+    "torch>=2.2",
+    "transformers>=4.42",
+]
+dev = [
+    "pytest>=8.2",
+]
+
+[project.scripts]
+review-scraper = "review_scraper.cli:app"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

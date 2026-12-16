@@ -1,0 +1,45 @@
+name: Scheduled Review Scrape & Health Check
+
+on:
+  schedule:
+    # Daily at 02:30 UTC (08:00 IST)
+    - cron: "30 2 * * *"
+  workflow_dispatch:
+
+jobs:
+  collect-and-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install scraper package
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e .
+
+      - name: Collect Steam & Apple App Store reviews
+        run: |
+          review-scraper scrape steam --appids 730,413150 --max-pages 2
+          review-scraper scrape apple --apps 310633997,434613896 --country in --max-pages 2
+          review-scraper stats
+
+      - name: Run health checks & export CSV
+        run: |
+          review-scraper check-health --fail-on-critical
+          review-scraper export --output reports/daily_reviews.csv --fmt csv
+
+      - name: Upload run artifacts (never commit raw data to git)
+        uses: actions/upload-artifact@v4
+        with:
+          name: daily-scrape-export
+          path: |
+            reports/daily_reviews.csv
+            data/reviews.db
+          retention-days: 14
